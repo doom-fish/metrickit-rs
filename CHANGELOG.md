@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-02
+
 ### Fixed
 
 - A binary in another package that uses this crate now starts on Apple silicon with the default deployment target. The build script no longer links `libswift_Concurrency`, which the Swift bridge does not use ([doom-fish/screencapturekit-rs#171](https://github.com/doom-fish/screencapturekit-rs/issues/171)).
