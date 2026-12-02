@@ -109,7 +109,6 @@ fn link_swift_bridge(swift_bin_dir: &str) {
         let swift_lib_path =
             format!("{xcode_path}/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx");
         println!("cargo:rustc-link-search=native={swift_lib_path}");
-        println!("cargo:rustc-link-arg=-Wl,-rpath,{swift_lib_path}");
 
         for library in [
             "swiftCompatibility50",

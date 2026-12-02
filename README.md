@@ -51,6 +51,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 - Extended launch measurement needs macOS 13; signpost records and some metadata fields need macOS 14; disk-space metrics and `bundleIdentifier` need macOS 26. On older systems the launch-measurement calls return an error and those fields are `None` or empty.
 - Xcode or the Command Line Tools, so `build.rs` can run `swift build`.
 
+Build a macOS binary that uses this crate with a deployment target of macOS 12.0 or later. The
+build script links the Swift concurrency library. Rust builds binaries for macOS 11.0 on Apple silicon and for
+macOS 10.12 on `x86_64` by default. With these targets, the binary loads the Swift runtime
+through `@rpath` and stops at launch with an error such as
+`Library not loaded: @rpath/libswift_Concurrency.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=12.0` in
+the environment, or set it for the project in `.cargo/config.toml`:
+
+```toml
+[env]
+MACOSX_DEPLOYMENT_TARGET = "12.0"
+```
+
+Cargo does not link the binary again when only this variable changes, so run `cargo clean`
+after you set it.
+
 ## Signpost names
 
 `os_signpost` records a signpost name as an offset into the emitting binary, so names must be string literals. `MetricLogHandle::emit_event`, `interval_begin`, `animation_interval_begin`, and `interval_end` take `&'static CStr` (write `c"name"`), and the bridge rejects names that are not in the binary's read-only `__TEXT` segment, such as leaked heap strings, with `MetricKitError::InvalidArgument`.
