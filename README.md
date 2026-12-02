@@ -51,12 +51,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 - Extended launch measurement needs macOS 13; signpost records and some metadata fields need macOS 14; disk-space metrics and `bundleIdentifier` need macOS 26. On older systems the launch-measurement calls return an error and those fields are `None` or empty.
 - Xcode or the Command Line Tools, so `build.rs` can run `swift build`.
 
-Build a macOS binary that uses this crate with a deployment target of macOS 12.0 or later. The
-build script links the Swift concurrency library. Rust builds binaries for macOS 11.0 on Apple silicon and for
-macOS 10.12 on `x86_64` by default. With these targets, the binary loads the Swift runtime
+Build an `x86_64` macOS binary with a deployment target of macOS 12.0 or later. Rust builds
+`x86_64` macOS binaries for macOS 10.12 by default. With that target, the binary loads the Swift runtime
 through `@rpath` and stops at launch with an error such as
-`Library not loaded: @rpath/libswift_Concurrency.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=12.0` in
-the environment, or set it for the project in `.cargo/config.toml`:
+`Library not loaded: @rpath/libswiftCore.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=12.0` in the
+environment, or set it for the project in `.cargo/config.toml`:
 
 ```toml
 [env]

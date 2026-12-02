@@ -98,7 +98,6 @@ fn link_swift_bridge(swift_bin_dir: &str) {
             "swiftDarwin",
             "swiftOSLog",
             "swiftMetricKit",
-            "swift_Concurrency",
             "swiftSwiftOnoneSupport",
         ] {
             println!("cargo:rustc-link-lib={library}");
